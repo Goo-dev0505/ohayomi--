@@ -22,12 +22,25 @@ https://hasyamo.github.io/ohayomi/
 - Cloudflare Workers（APIプロキシ）
 - GitHub Pages
 
+## まず使ってみる
+
+1. 一覧に追加したいクリエイターのnote URLを登録します。
+2. クリエイター名を開いて記事を読み、戻ったら「読んだ」または「コメントした」を記録します。
+3. 別の端末へ移すときは、設定からJSONを書き出し、移行先で読み込みます。記録はブラウザごとに保存されます。
+
 ## 開発
 
 ```bash
-npm install
-npx vite
+npm ci
+npm run dev
+npm run build
+npm run preview
 ```
+
+`npm run build` は `dist/` を生成します。本番ビルドのベースパスは [`vite.config.js`](vite.config.js) の `/ohayomi/` です。別のリポジトリ名でPagesに配信する場合は、配信先のパスと合わせます。
+
+- [仕様](docs/ohayomi-spec-v03.md)
+- [GitHub Pagesの配信設定](.github/workflows/deploy.yml)
 
 ## ライセンス
 
